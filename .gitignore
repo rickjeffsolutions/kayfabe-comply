@@ -1,0 +1,92 @@
+# kayfabe-comply .gitignore
+# last updated like... idk, whenever I set this up. March?
+# TODO: ask Renata to double-check the commission cache paths on her machine
+
+# --- python / general ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# --- env / secrets --- DO NOT COMMIT THESE HOLY SHIT ---
+.env
+.env.*
+.env.local
+!.env.example
+*.secret
+secrets/
+credentials/
+config/local/
+
+# commission login caches -- these are per-machine, Dmitri keeps committing his by accident
+commission_cache/
+.commission_creds/
+*.commission_token
+state_auth/
+auth_tokens/
+/local_creds/
+*.credential.json
+*_session.json
+
+# purse bond drafts -- half of these are outdated anyway, don't want them in history
+bond_drafts/
+purse_bonds/drafts/
+*.bond.draft
+*.bond.v[0-9]*
+# TODO: the finalized ones should probably go in a separate repo tbh (JIRA-4412)
+# pero por ahora dejalo asi
+
+# state licensing artifacts
+licenses/pending/
+licenses/local_copies/
+*.lic.tmp
+nv_commission_export_*.csv
+fl_form_*.pdf
+tx_wcc_*.pdf
+*.commission_backup
+
+# --- IDE / editor garbage ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+
+# --- local config overrides ---
+config.local.*
+local_settings.*
+override_*.json
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+/tmp/
+
+# --- database / local state ---
+*.sqlite
+*.sqlite3
+*.db
+local.db
+compliance_snapshot_local.*
+
+# vendor / node if we ever add the JS dashboard (CR-887 still open...)
+node_modules/
+vendor/
+
+# test artifacts
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+.tox/
